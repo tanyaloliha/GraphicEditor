@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            btnSave = new Button();
             btnClear = new Button();
             numWidth = new NumericUpDown();
             btnColor = new Button();
@@ -44,6 +45,7 @@
             // 
             // panel1
             // 
+            panel1.Controls.Add(btnSave);
             panel1.Controls.Add(btnClear);
             panel1.Controls.Add(numWidth);
             panel1.Controls.Add(btnColor);
@@ -54,8 +56,18 @@
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(0, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(800, 45);
+            panel1.Size = new Size(800, 44);
             panel1.TabIndex = 0;
+            // 
+            // btnSave
+            // 
+            btnSave.Location = new Point(672, 5);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(112, 34);
+            btnSave.TabIndex = 7;
+            btnSave.Text = "Сохранить";
+            btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click;
             // 
             // btnClear
             // 
@@ -132,9 +144,9 @@
             // 
             canvasBox.BackColor = Color.White;
             canvasBox.Dock = DockStyle.Fill;
-            canvasBox.Location = new Point(0, 45);
+            canvasBox.Location = new Point(0, 44);
             canvasBox.Name = "canvasBox";
-            canvasBox.Size = new Size(800, 405);
+            canvasBox.Size = new Size(800, 406);
             canvasBox.TabIndex = 0;
             canvasBox.TabStop = false;
             canvasBox.Paint += canvasBox_Paint;
@@ -146,11 +158,11 @@
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.White;
             ClientSize = new Size(800, 450);
             Controls.Add(canvasBox);
             Controls.Add(panel1);
             Name = "Form1";
-            Text = "Form1";
             panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)numWidth).EndInit();
             ((System.ComponentModel.ISupportInitialize)canvasBox).EndInit();
@@ -168,5 +180,6 @@
         private Button btnClear;
         private NumericUpDown numWidth;
         private Button btnColor;
+        private Button btnSave;
     }
 }

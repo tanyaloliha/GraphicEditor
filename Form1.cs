@@ -9,6 +9,8 @@ namespace GraphicEditor
         private Bitmap _canvasBitmap;
         private Graphics _canvasGraphics;
         private Tool _activeTool;
+        private readonly ImageSaver _imageSaver = new ImageSaver();
+
 
         public Form1()
         {
@@ -65,20 +67,31 @@ namespace GraphicEditor
             canvasBox.Invalidate();
         }
 
+        private void btnSave_Click(object sender, EventArgs e)
+        {
+            _imageSaver.Save(_canvasBitmap);
+        }
+
+        private Point ClampToCanvas(Point p)
+        {
+            int x = Math.Max(0, Math.Min(p.X, canvasBox.Width - 1));
+            int y = Math.Max(0, Math.Min(p.Y, canvasBox.Height - 1));
+            return new Point(x, y);
+        }
 
 
         private void canvasBox_MouseDown(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left)
             {
-                _activeTool?.OnMouseDown(e.Location, _canvasGraphics);
+                _activeTool?.OnMouseDown(ClampToCanvas(e.Location), _canvasGraphics);
                 canvasBox.Invalidate();
             }
         }
 
         private void canvasBox_MouseMove(object sender, MouseEventArgs e)
         {
-            _activeTool?.OnMouseMove(e.Location, _canvasGraphics);
+            _activeTool?.OnMouseMove(ClampToCanvas(e.Location), _canvasGraphics);
             canvasBox.Invalidate();
         }
 
@@ -86,7 +99,7 @@ namespace GraphicEditor
         {
             if (e.Button == MouseButtons.Left)
             {
-                _activeTool?.OnMouseUp(e.Location, _canvasGraphics);
+                _activeTool?.OnMouseUp(ClampToCanvas(e.Location), _canvasGraphics);
                 canvasBox.Invalidate();
             }
         }
