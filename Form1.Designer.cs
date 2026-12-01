@@ -29,17 +29,24 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            btnClear = new Button();
+            numWidth = new NumericUpDown();
+            btnColor = new Button();
             btnEllipse = new Button();
             btnRect = new Button();
             btnLine = new Button();
             btnPencil = new Button();
             canvasBox = new PictureBox();
             panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)numWidth).BeginInit();
             ((System.ComponentModel.ISupportInitialize)canvasBox).BeginInit();
             SuspendLayout();
             // 
             // panel1
             // 
+            panel1.Controls.Add(btnClear);
+            panel1.Controls.Add(numWidth);
+            panel1.Controls.Add(btnColor);
             panel1.Controls.Add(btnEllipse);
             panel1.Controls.Add(btnRect);
             panel1.Controls.Add(btnLine);
@@ -50,11 +57,42 @@
             panel1.Size = new Size(800, 45);
             panel1.TabIndex = 0;
             // 
+            // btnClear
+            // 
+            btnClear.Location = new Point(568, 5);
+            btnClear.Name = "btnClear";
+            btnClear.Size = new Size(98, 34);
+            btnClear.TabIndex = 6;
+            btnClear.Text = "Очистить";
+            btnClear.UseVisualStyleBackColor = true;
+            btnClear.Click += btnClear_Click;
+            // 
+            // numWidth
+            // 
+            numWidth.Location = new Point(500, 8);
+            numWidth.Maximum = new decimal(new int[] { 50, 0, 0, 0 });
+            numWidth.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numWidth.Name = "numWidth";
+            numWidth.Size = new Size(62, 31);
+            numWidth.TabIndex = 5;
+            numWidth.Value = new decimal(new int[] { 2, 0, 0, 0 });
+            numWidth.ValueChanged += numWidth_ValueChanged;
+            // 
+            // btnColor
+            // 
+            btnColor.Location = new Point(434, 5);
+            btnColor.Name = "btnColor";
+            btnColor.Size = new Size(60, 34);
+            btnColor.TabIndex = 4;
+            btnColor.Text = "Цвет";
+            btnColor.UseVisualStyleBackColor = true;
+            btnColor.Click += btnColor_Click;
+            // 
             // btnEllipse
             // 
-            btnEllipse.Location = new Point(402, 5);
+            btnEllipse.Location = new Point(363, 5);
             btnEllipse.Name = "btnEllipse";
-            btnEllipse.Size = new Size(112, 34);
+            btnEllipse.Size = new Size(65, 34);
             btnEllipse.TabIndex = 3;
             btnEllipse.Text = "Овал";
             btnEllipse.UseVisualStyleBackColor = true;
@@ -62,7 +100,7 @@
             // 
             // btnRect
             // 
-            btnRect.Location = new Point(239, 5);
+            btnRect.Location = new Point(200, 5);
             btnRect.Name = "btnRect";
             btnRect.Size = new Size(157, 34);
             btnRect.TabIndex = 2;
@@ -74,7 +112,7 @@
             // 
             btnLine.Location = new Point(121, 5);
             btnLine.Name = "btnLine";
-            btnLine.Size = new Size(112, 34);
+            btnLine.Size = new Size(73, 34);
             btnLine.TabIndex = 1;
             btnLine.Text = "Линия";
             btnLine.UseVisualStyleBackColor = true;
@@ -114,6 +152,7 @@
             Name = "Form1";
             Text = "Form1";
             panel1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)numWidth).EndInit();
             ((System.ComponentModel.ISupportInitialize)canvasBox).EndInit();
             ResumeLayout(false);
         }
@@ -126,5 +165,8 @@
         private Button btnRect;
         private Button btnLine;
         private Button btnEllipse;
+        private Button btnClear;
+        private NumericUpDown numWidth;
+        private Button btnColor;
     }
 }

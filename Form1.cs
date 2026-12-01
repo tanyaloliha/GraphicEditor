@@ -41,6 +41,31 @@ namespace GraphicEditor
         private void btnRect_Click(object sender, EventArgs e) => SetTool(new RectangleTool());
         private void btnEllipse_Click(object sender, EventArgs e) => SetTool(new EllipseTool());
 
+        private void btnColor_Click(object sender, EventArgs e)
+        {
+            using (ColorDialog dlg = new ColorDialog())
+            {
+                if (dlg.ShowDialog() == DialogResult.OK)
+                {
+                    _activeTool.Color = dlg.Color;
+                    btnColor.BackColor = dlg.Color;
+                }
+            }
+        }
+
+        private void numWidth_ValueChanged(object sender, EventArgs e)
+        {
+            if (_activeTool != null)
+                _activeTool.Width = (float)numWidth.Value;
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            _canvasGraphics.Clear(Color.White);
+            canvasBox.Invalidate();
+        }
+
+
 
         private void canvasBox_MouseDown(object sender, MouseEventArgs e)
         {
